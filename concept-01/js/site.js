@@ -189,16 +189,3 @@ if(siteNav){
   siteNav.addEventListener('focusin',()=>siteNav.classList.remove('is-hidden'));
   updateNav();
 }
-
-const messageButtons=[...document.querySelectorAll('[data-message-lang]')];
-if(messageButtons.length){
-  const panels=[...document.querySelectorAll('[data-message-panel]')];
-  messageButtons.forEach(button=>button.addEventListener('click',()=>{
-    const language=button.dataset.messageLang;
-    messageButtons.forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
-    panels.forEach(panel=>{panel.hidden=panel.dataset.messagePanel!==language});
-    document.querySelector('.president-rule span:last-child').textContent=language==='en'?'A MESSAGE FROM THE PRESIDENT':'LE MOT DU PRÉSIDENT';
-    const title=document.querySelector('#president-title');
-    title.innerHTML=language==='en'?'Building the future on<br>solid <em>foundations.</em>':'Bâtir l’avenir sur<br>des <em>fondations solides.</em>';
-  }));
-}

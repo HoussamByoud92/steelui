@@ -226,7 +226,6 @@ img[src*="11.11.55"]{content:url('../../assets/higgsfield/custom-sections.png')}
 .site-nav.is-hidden{translate:0 -100%}
 .language-toggle{display:inline-flex;align-items:center;justify-content:center;min-width:38px;height:38px;padding:0 10px;border:1px solid rgba(255,255,255,.55);border-radius:100px;color:#fff;font:600 10px var(--mono);letter-spacing:.08em;transition:background .25s ease,color .25s ease,border-color .25s ease}
 .language-toggle:hover{background:#fff;color:#141414;border-color:#fff}
-html[lang="en"] .language-switch{display:none}
 @media(prefers-reduced-motion:reduce){.site-nav{transition:none}}
 
 /* President's message — bilingual editorial feature */
@@ -241,11 +240,6 @@ html[lang="en"] .language-switch{display:none}
 .president-top .eyebrow{color:#c8c3bd}
 .president-top h2{font-size:clamp(46px,6.2vw,88px);line-height:.94;letter-spacing:-.075em;margin:16px 0 0;max-width:800px}
 .president-top h2 em{font-family:'Playfair Display',serif;font-weight:500;color:#e01a3d}
-.language-switch{display:flex;gap:5px;flex-shrink:0;padding:5px;border:1px solid #ffffff35;border-radius:3px}
-.language-switch button{background:transparent;border:0;color:#c6c1bb;padding:9px 11px;font:11px var(--mono);cursor:pointer;transition:background .2s,color .2s}
-.language-switch button span{margin-left:5px;font:11px var(--sans)}
-.language-switch button[aria-pressed="true"]{background:#d20a32;color:#fff}
-.language-switch button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .president-rule{display:flex;justify-content:space-between;border-top:1px solid #ffffff45;padding-top:12px;margin-bottom:34px;color:#aaa39a;font:10px var(--mono);letter-spacing:.1em}
 .president-panel{max-width:760px;font-size:15px;line-height:1.85;color:#d4d0cb}
 .president-panel[hidden]{display:none}
@@ -256,6 +250,7 @@ html[lang="en"] .language-switch{display:none}
 .president-values li>b{font:11px var(--mono);color:#e01a3d;padding-top:4px}
 .president-values strong{color:#fff}
 .president-panel .president-signoff{margin-top:32px;padding-top:22px;border-top:1px solid #ffffff45;color:#fff;font-family:'Playfair Display',serif;font-size:21px;line-height:1.45}
+.president-panel .president-name{margin:-8px 0 0;color:#e01a3d;font:600 11px var(--mono);letter-spacing:.11em;text-transform:uppercase}
 .president-footer{display:flex;justify-content:space-between;gap:20px;margin-top:48px;padding-top:16px;border-top:1px solid #ffffff25;color:#88827c;font:9px var(--mono);letter-spacing:.1em}
 .president-footer b{color:#e01a3d;font-size:14px;margin-left:8px}
-@media(max-width:760px){.president-message{grid-template-columns:1fr;gap:28px;padding:84px 7% 70px}.president-rail{min-height:0;display:grid;grid-template-columns:1fr auto;align-items:center;border:0;padding:0}.president-rail .eyebrow{writing-mode:initial;transform:none;grid-column:1;grid-row:1}.president-mark{font-size:78px;grid-column:2;grid-row:1/3}.president-caption{grid-column:1;grid-row:2;margin:12px 0 0}.president-top{display:block;margin-bottom:32px}.president-top h2{font-size:clamp(42px,11vw,66px)}.language-switch{width:max-content;margin-top:25px}.president-rule{margin-bottom:25px}.president-panel{font-size:14px;line-height:1.78}.president-panel .president-lead{font-size:19px}.president-values li{grid-template-columns:34px 1fr}.president-footer{flex-direction:column;margin-top:34px}}
+@media(max-width:760px){.president-message{grid-template-columns:1fr;gap:28px;padding:84px 7% 70px}.president-rail{min-height:0;display:grid;grid-template-columns:1fr auto;align-items:center;border:0;padding:0}.president-rail .eyebrow{writing-mode:initial;transform:none;grid-column:1;grid-row:1}.president-mark{font-size:78px;grid-column:2;grid-row:1/3}.president-caption{grid-column:1;grid-row:2;margin:12px 0 0}.president-top{display:block;margin-bottom:32px}.president-top h2{font-size:clamp(42px,11vw,66px)}.president-rule{margin-bottom:25px}.president-panel{font-size:14px;line-height:1.78}.president-panel .president-lead{font-size:19px}.president-values li{grid-template-columns:34px 1fr}.president-footer{flex-direction:column;margin-top:34px}}
