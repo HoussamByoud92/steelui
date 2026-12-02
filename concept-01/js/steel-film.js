@@ -178,9 +178,18 @@ async function init() {
   // ------------------------------------------------------------------ labels (positions tracked offline)
   const labelLayer = stageEl.querySelector('.journey-labels');
   let labels = [];
+  const englishTerms = {
+    'Laminage à chaud':'Hot rolling','Cages de laminoir':'Rolling stands','Cage finisseuse':'Finishing stand',
+    'Nervures imprimées':'Formed ribs','Nervures transversales':'Transverse ribs','Pas régulier':'Consistent pitch',
+    'Nervure longitudinale':'Longitudinal rib','Nuance':'Grade','FeE500 soudable':'Weldable FeE500',
+    'Façonnage':'Fabrication','Coupe et cintrage sur plan':'Cut and bent to plan','Cadre façonné':'Bent frame',
+    'Ligature':'Tie','Nervuré et lisse':'Ribbed and plain','Couronne':'Coil','Acier en bobine':'Steel coil',
+    'Lisse':'Plain','Fardeaux':'Bundles','de 2 à 2,5 t':'2–2.5 t','6 ligatures':'6 ties','par fardeau':'per bundle'
+  };
   function buildLabels(defs) {
     labelLayer.textContent = '';
-    labels = defs.map(l => {
+    labels = defs.map(source => {
+      const l = document.documentElement.lang === 'en' ? { ...source, k: englishTerms[source.k] || source.k, v: englishTerms[source.v] || source.v } : source;
       const el = document.createElement('div');
       el.className = 'j-label' + (l.side === 'down' ? ' is-down' : '');
       const span = document.createElement('span');

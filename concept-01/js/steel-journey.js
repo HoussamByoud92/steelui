@@ -558,6 +558,15 @@ function init() {
   const labelLayer = stageEl.querySelector('.journey-labels');
   const heroLocal = (lx, th, out = new THREE.Vector3()) => out.set(lx, Math.sin(th) * BAR_R * 1.1, Math.cos(th) * BAR_R * 1.1);
   const heroWorld = new THREE.Matrix4();
+  const englishTerms = {
+    'Laminage à chaud':'Hot rolling','Cages de laminoir':'Rolling stands','Cage finisseuse':'Finishing stand',
+    'Nervures imprimées':'Formed ribs','Nervures transversales':'Transverse ribs','Pas régulier':'Consistent pitch',
+    'Nervure longitudinale':'Longitudinal rib','Nuance':'Grade','FeE500 soudable':'Weldable FeE500',
+    'Façonnage':'Fabrication','Coupe et cintrage sur plan':'Cut and bent to plan','Cadre façonné':'Bent frame',
+    'Ligature':'Tie','Nervuré et lisse':'Ribbed and plain','Couronne':'Coil','Acier en bobine':'Steel coil',
+    'Lisse':'Plain','Fardeaux':'Bundles','de 2 à 2,5 t':'2–2.5 t','6 ligatures':'6 ties','par fardeau':'per bundle'
+  };
+  const englishLabels = document.documentElement.lang === 'en';
   const LABELS = [
     { t: [1.25, 1.95], k: 'Laminage à chaud', v: 'Cages de laminoir', at: () => tmpV.set(3, 2.95, 0) },
     { t: [1.85, 2.4], k: 'Cage finisseuse', v: 'Nervures imprimées', at: () => tmpV.set(9, 2.95, 0) },
@@ -574,7 +583,8 @@ function init() {
     { t: [6.25, 6.95], k: 'NM 01.4.097', v: 'ISO 9001:2015', at: () => tmpV.set(scan.position.x, 4.6, 0) },
     { t: [9.5, 10.05], k: 'Fardeaux', v: 'de 2 à 2,5 t', at: () => tmpV.set(BUNDLE.x + BAR_LEN / 2, BUNDLE.y + 0.75, 0) },
     { t: [9.62, 10.05], k: '6 ligatures', v: 'par fardeau', at: () => tmpV.set(BUNDLE.x + BAR_LEN / 2 - 1.6, BUNDLE.y - 0.78, 0.2), side: 'down' },
-  ].map(l => {
+  ].map(source => {
+    const l = englishLabels ? { ...source, k: englishTerms[source.k] || source.k, v: englishTerms[source.v] || source.v } : source;
     const el = document.createElement('div');
     el.className = 'j-label' + (l.side === 'down' ? ' is-down' : '');
     el.innerHTML = `<i></i><span><b>${l.k}</b>${l.v ? `<em>${l.v}</em>` : ''}</span>`;

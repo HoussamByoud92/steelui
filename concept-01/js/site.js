@@ -6,7 +6,7 @@ document.documentElement.classList.add('motion-ready');
 const scrollProgress=document.createElement('div');
 scrollProgress.className='scroll-progress';
 scrollProgress.setAttribute('role','progressbar');
-scrollProgress.setAttribute('aria-label','Progression de lecture');
+scrollProgress.setAttribute('aria-label',document.documentElement.lang==='en'?'Reading progress':'Progression de lecture');
 scrollProgress.setAttribute('aria-valuemin','0');
 scrollProgress.setAttribute('aria-valuemax','100');
 document.body.append(scrollProgress);
@@ -28,6 +28,18 @@ document.querySelectorAll('.menu-toggle').forEach(button=>button.addEventListene
 document.querySelectorAll('.site-nav .links a').forEach(link=>link.addEventListener('click',()=>{const nav=link.closest('.site-nav');nav.classList.remove('open');nav.querySelector('.menu-toggle')?.setAttribute('aria-expanded','false')}));
 document.addEventListener('keydown',event=>{if(event.key==='Escape')document.querySelectorAll('.site-nav.open').forEach(nav=>{nav.classList.remove('open');nav.querySelector('.menu-toggle')?.setAttribute('aria-expanded','false')})});
 
+const primaryNav=document.querySelector('.site-nav');
+const isEnglishPage=/\/en\//.test(window.location.pathname);
+if(primaryNav){
+  const languageLink=document.createElement('a');
+  languageLink.className='language-toggle';
+  languageLink.href=isEnglishPage?'../'+(window.location.pathname.split('/').pop()||'index.html'):'en/'+(window.location.pathname.split('/').pop()||'index.html');
+  languageLink.lang=isEnglishPage?'fr':'en';
+  languageLink.setAttribute('aria-label',isEnglishPage?'View this page in French':'View this page in English');
+  languageLink.textContent=isEnglishPage?'FR':'EN';
+  primaryNav.querySelector('.menu-toggle')?.before(languageLink);
+}
+
 document.querySelectorAll('.contact-form').forEach(form=>form.addEventListener('submit',event=>{
   event.preventDefault();
   if(!form.reportValidity())return;
@@ -35,8 +47,8 @@ document.querySelectorAll('.contact-form').forEach(form=>form.addEventListener('
   const name=String(values.get('nom')||'').trim();
   const email=String(values.get('email')||'').trim();
   const message=String(values.get('message')||'').trim();
-  const subject=`Demande de renseignement UISTEEL — ${name}`;
-  const body=`Nom : ${name}\nEmail : ${email}\n\nMessage :\n${message}`;
+  const subject=`${isEnglishPage?'UISTEEL inquiry':'Demande de renseignement UISTEEL'} — ${name}`;
+  const body=isEnglishPage?`Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`:`Nom : ${name}\nEmail : ${email}\n\nMessage :\n${message}`;
   window.location.href=`mailto:contact@uisteel.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }));
 
@@ -85,11 +97,11 @@ if(visualIndex){
   track.className='carousel-track';
   meta.className='carousel-meta';
   hint.className='drag-hint';
-  hint.textContent='Défilement automatique · Glisser pour explorer';
+  hint.textContent=isEnglishPage?'Auto-scroll · Drag to explore':'Défilement automatique · Glisser pour explorer';
   toggle.className='carousel-toggle';
   toggle.type='button';
   toggle.textContent='Ⅱ Pause';
-  toggle.setAttribute('aria-label','Mettre le carrousel en pause');
+  toggle.setAttribute('aria-label',isEnglishPage?'Pause the carousel':'Mettre le carrousel en pause');
   toggle.setAttribute('aria-pressed','false');
   track.append(...tiles);
   viewport.append(track);
@@ -127,8 +139,8 @@ if(visualIndex){
     requestAnimationFrame(frame);
   };
   const updateToggle=()=>{
-    toggle.textContent=manuallyPaused?'▶ Reprendre':'Ⅱ Pause';
-    toggle.setAttribute('aria-label',manuallyPaused?'Relancer le carrousel automatique':'Mettre le carrousel en pause');
+    toggle.textContent=manuallyPaused?(isEnglishPage?'▶ Resume':'▶ Reprendre'):'Ⅱ Pause';
+    toggle.setAttribute('aria-label',manuallyPaused?(isEnglishPage?'Resume the carousel':'Relancer le carrousel automatique'):(isEnglishPage?'Pause the carousel':'Mettre le carrousel en pause'));
     toggle.setAttribute('aria-pressed',String(manuallyPaused));
   };
   toggle.addEventListener('click',()=>{manuallyPaused=!manuallyPaused;updateToggle()});
@@ -176,4 +188,17 @@ if(siteNav){
   window.addEventListener('resize',updateNav,{passive:true});
   siteNav.addEventListener('focusin',()=>siteNav.classList.remove('is-hidden'));
   updateNav();
+}
+
+const messageButtons=[...document.querySelectorAll('[data-message-lang]')];
+if(messageButtons.length){
+  const panels=[...document.querySelectorAll('[data-message-panel]')];
+  messageButtons.forEach(button=>button.addEventListener('click',()=>{
+    const language=button.dataset.messageLang;
+    messageButtons.forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
+    panels.forEach(panel=>{panel.hidden=panel.dataset.messagePanel!==language});
+    document.querySelector('.president-rule span:last-child').textContent=language==='en'?'A MESSAGE FROM THE PRESIDENT':'LE MOT DU PRÉSIDENT';
+    const title=document.querySelector('#president-title');
+    title.innerHTML=language==='en'?'Building the future on<br>solid <em>foundations.</em>':'Bâtir l’avenir sur<br>des <em>fondations solides.</em>';
+  }));
 }
